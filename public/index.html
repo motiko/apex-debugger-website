@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Apex Debugger – Debug Salesforce Apex logs with ease</title>
+    <title>Apex Debugger – Chrome Extension for Salesforce Apex Logs</title>
     <meta
       name="description"
-      content="Free, open-source Chrome extension for Salesforce developers: search, color and indent Apex debug logs, click Ids, manage trace flags."
+      content="Free, open-source Chrome extension for Salesforce developers: a debug log viewer and Apex log analyzer. Search logs, see limits, SOQL and DML, click Ids."
     />
     <link rel="canonical" href="https://apex-debugger-website.vercel.app/" />
     <script>
@@ -34,11 +34,11 @@
     <meta property="og:site_name" content="Apex Debugger" />
     <meta
       property="og:title"
-      content="Apex Debugger – Debug Salesforce Apex logs with ease"
+      content="Apex Debugger – Chrome Extension for Salesforce Apex Logs"
     />
     <meta
       property="og:description"
-      content="Free, open-source browser extension that makes Salesforce Apex debug logs readable: search, themes, clickable Ids, indented USER_DEBUG and shortcuts."
+      content="Free, open-source Chrome extension that makes Salesforce Apex debug logs readable: search, log summary, call tree, clickable Ids and shortcuts."
     />
     <meta
       property="og:url"
@@ -58,11 +58,11 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="Apex Debugger – Debug Salesforce Apex logs with ease"
+      content="Apex Debugger – Chrome Extension for Salesforce Apex Logs"
     />
     <meta
       name="twitter:description"
-      content="Free, open-source browser extension that makes Salesforce Apex debug logs readable: search, themes, clickable Ids, indented USER_DEBUG and shortcuts."
+      content="Free, open-source Chrome extension that makes Salesforce Apex debug logs readable: search, log summary, call tree, clickable Ids and shortcuts."
     />
     <meta
       name="twitter:image"
@@ -86,7 +86,8 @@
         "name": "Apex Debugger",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Chrome",
-        "description": "Free, open-source browser extension for Salesforce developers that makes Apex debug logs easy to read: search, themes, clickable Ids, indented USER_DEBUG output, trace flag control and keyboard shortcuts.",
+        "description": "Free, open-source Chrome extension for Salesforce developers: a debug log viewer and Apex log analyzer with search, a log summary of governor limits, SOQL and DML, a call tree and timeline, clickable Ids, indented USER_DEBUG output, trace flag control and keyboard shortcuts.",
+        "softwareVersion": "0.10.0",
         "url": "https://apex-debugger-website.vercel.app/",
         "downloadUrl": "https://chromewebstore.google.com/detail/apex-debugger/mpckkbblhbfngaininanfjpdfjhbncjo",
         "offers": {
@@ -96,9 +97,9 @@
         },
         "aggregateRating": {
           "@type": "AggregateRating",
-          "ratingValue": "4.2",
+          "ratingValue": "4.1",
           "bestRating": "5",
-          "ratingCount": "33"
+          "ratingCount": "34"
         },
         "author": {
           "@type": "Person",
@@ -225,7 +226,7 @@
         >
           <div class="lg:grid lg:grid-cols-12 lg:gap-12 lg:items-center">
             <div class="lg:col-span-5">
-              <p class="eyebrow">Free &amp; open source · v0.9</p>
+              <p class="eyebrow">Free &amp; open source · v0.10</p>
               <h1
                 id="hero-title"
                 class="mt-3 text-4xl font-bold tracking-tight sm:text-5xl text-fg"
@@ -233,10 +234,11 @@
                 Debug Salesforce Apex with ease
               </h1>
               <p class="mt-5 text-lg text-muted">
-                Apex Debugger is a browser extension that makes Apex debug logs
-                readable. Search across your latest logs, read them in a fast,
-                color-coded viewer, click any Id to open the record, and jump
-                around Setup with keyboard shortcuts.
+                Apex Debugger is a free Chrome extension that makes Salesforce
+                debug logs readable. Search across your latest logs, read them in
+                a fast, color-coded viewer, see limits, SOQL and DML at a glance,
+                click any Id to open the record, and jump around Setup with
+                keyboard shortcuts.
               </p>
               <div
                 class="flex flex-col mt-8 space-y-3 sm:flex-row sm:space-y-0 sm:space-x-3"
@@ -378,10 +380,11 @@
               id="features-title"
               class="mt-3 text-3xl font-bold tracking-tight text-fg"
             >
-              Everything you need to read Apex logs
+              Everything you need to read and analyze Apex logs
             </h2>
             <p class="mt-4 text-lg text-muted">
-              Apex Debugger works with your org's debug logs, on its own viewer
+              A Salesforce debug log viewer and Apex log analyzer in one
+              extension. It works with your org's debug logs, on its own viewer
               and on Salesforce's log page. Missing something? Open an issue on
               GitHub; feedback is welcome.
             </p>
@@ -410,6 +413,54 @@
               <p class="mt-2 text-muted">
                 Search for a string across your latest logs, even while new ones
                 keep arriving, and jump straight to the entry you need.
+              </p>
+            </li>
+
+            <li class="card">
+              <svg
+                class="w-6 h-6 text-accent"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
+                />
+              </svg>
+              <h3 class="mt-4 text-lg font-semibold text-fg">Log summary</h3>
+              <p class="mt-2 text-muted">
+                Governor limits per namespace, exceptions, SOQL grouped by query
+                with likely queries in loops flagged, and DML by object. Click an
+                entry to jump to its line.
+              </p>
+            </li>
+
+            <li class="card">
+              <svg
+                class="w-6 h-6 text-accent"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 6h16M4 10h16M4 14h16M4 18h16"
+                />
+              </svg>
+              <h3 class="mt-4 text-lg font-semibold text-fg">Call tree and timeline</h3>
+              <p class="mt-2 text-muted">
+                See code units, methods, SOQL, DML, callouts and flows nested as
+                they ran, with total and self time, or as a zoomable flame
+                chart.
               </p>
             </li>
 
@@ -705,10 +756,10 @@
             </div>
             <div class="flex flex-col-reverse px-6 py-6">
               <dt class="mt-1 text-sm text-muted">
-                Chrome Web Store rating (33 ratings)
+                Chrome Web Store rating (34 ratings)
               </dt>
               <dd class="text-4xl font-bold text-fg">
-                4.2 <span class="text-accent" aria-hidden="true">★</span>
+                4.1 <span class="text-accent" aria-hidden="true">★</span>
               </dd>
             </div>
           </dl>
